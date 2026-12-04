@@ -1,0 +1,12 @@
+.git
+.cloider
+.env
+.env.*
+!.env.example
+/node_modules
+/target
+/public/build
+/public/hot
+/bootstrap/ssr
+/storage/logs/*
+/.cargo/config.local.toml

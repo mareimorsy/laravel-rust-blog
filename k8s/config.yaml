@@ -1,0 +1,12 @@
+# Settings that aren't secret. APP_KEY and DATABASE_URL live in the Secret
+# laravel-secrets, created with kubectl so they never land in git.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: laravel-config
+  namespace: laravel
+data:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://laravel-rust.cloider.app
+  LOG_CHANNEL: stderr

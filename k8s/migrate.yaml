@@ -1,0 +1,24 @@
+# Runs the migrations once, before the new version serves traffic.
+# Delete and apply it again on every deploy that adds a migration.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: laravel-migrate
+  namespace: laravel
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      imagePullSecrets:
+        - name: cloider-registry
+      containers:
+        - name: migrate
+          image: registry.cloider.com/PROJECT/laravel-rust:v1
+          command: ["./myapp", "migrate", "--force"]
+          envFrom:
+            - configMapRef:
+                name: laravel-config
+            - secretRef:
+                name: laravel-secrets
