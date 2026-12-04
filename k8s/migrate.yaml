@@ -15,7 +15,7 @@ spec:
         - name: cloider-registry
       containers:
         - name: migrate
-          image: registry.cloider.com/PROJECT/laravel-rust:v1
+          image: registry.cloider.com/laravel-rust/blog:v1
           command: ["./myapp", "migrate", "--force"]
           envFrom:
             - configMapRef:

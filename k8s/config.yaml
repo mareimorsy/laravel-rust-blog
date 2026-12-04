@@ -8,5 +8,5 @@ metadata:
 data:
   APP_ENV: production
   APP_DEBUG: "false"
-  APP_URL: https://laravel-rust.cloider.app
+  APP_URL: https://laravel-rust-k8s.cloider.app
   LOG_CHANNEL: stderr
