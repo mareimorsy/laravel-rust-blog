@@ -14,4 +14,9 @@
 
 # Local environment
 .env
+.env.*
+!.env.example
+
+# Written by `cloider deploy`, holds the account it deploys to
+.cloider/
 /.cargo/config.local.toml
