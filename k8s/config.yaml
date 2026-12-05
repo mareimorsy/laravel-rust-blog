@@ -1,5 +1,7 @@
 # Settings that aren't secret. APP_KEY and DATABASE_URL live in the Secret
 # laravel-secrets, created with kubectl so they never land in git.
+# Set APP_URL to the domain you serve the app on: in production the app only
+# answers requests for that host.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -8,5 +10,5 @@ metadata:
 data:
   APP_ENV: production
   APP_DEBUG: "false"
-  APP_URL: https://laravel-rust-k8s.cloider.app
+  APP_URL: https://<subdomain>.cloider.app
   LOG_CHANNEL: stderr
